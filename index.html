@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de CEP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <h1>Consulta de CEP</h1>
+  <p>Digite um CEP e eu busco o endereço na API pública do ViaCEP. Projeto de demonstração, sem cadastro e sem salvar nada.</p>
+
+  <form id="form-cep" novalidate>
+    <label for="cep">CEP</label>
+    <div class="linha">
+      <input id="cep" type="text" inputmode="numeric" autocomplete="postal-code"
+             placeholder="Ex.: 01310-100" maxlength="9" aria-describedby="erro">
+      <button id="botao" type="submit">Buscar</button>
+    </div>
+    <p id="erro" class="erro" role="alert" hidden></p>
+  </form>
+
+  <section id="resultado" aria-live="polite" hidden>
+    <h2>Endereço encontrado</h2>
+    <dl>
+      <dt>Logradouro</dt><dd id="r-logradouro"></dd>
+      <dt>Bairro</dt><dd id="r-bairro"></dd>
+      <dt>Cidade / UF</dt><dd id="r-cidade"></dd>
+      <dt>CEP</dt><dd id="r-cep"></dd>
+    </dl>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
